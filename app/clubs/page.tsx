@@ -3,7 +3,8 @@ import PageHeader from '@/components/ui/PageHeader'
 
 export const metadata: Metadata = {
   title: 'Clubs',
-  description: 'Club overview for teams competing in MISF futsal competitions and future soccer league competitions.',
+  description: 'Marshall Islands soccer and futsal clubs: Boca Lagoon, Vasco da Laura, Rairok Flamengo, Ajeltake Arsenal, Real Majuro, Rita Plate and more, with badges, honours and history.',
+  alternates: { canonical: '/clubs' },
 }
 
 const CLUBS = [
@@ -14,7 +15,7 @@ const CLUBS = [
     founded: '2026',
     competition: 'Ratak Cup',
     image: '/images/futsal-2026-boca-lagoon.webp',
-    logo: null,
+    logo: '/images/clubs/boca-lagoon-logo.webp',
     jersey: null,
     bio: 'Boca Lagoon became one of the breakout clubs of the 2026 Ratak Cup, lifting the title after a golden-goal final.',
     honours: ['2026 Ratak Cup winners'],
@@ -26,7 +27,7 @@ const CLUBS = [
     founded: '2026',
     competition: 'Ratak Cup',
     image: '/images/futsal-2026-rairok-flamengo.webp',
-    logo: null,
+    logo: '/images/clubs/rairok-flamengo-logo.webp',
     jersey: null,
     bio: 'Rairok Flamengo represents the Rairok community and has competed in the modern Ratak Cup era.',
     honours: ['2026 Ratak Cup third place'],
@@ -38,7 +39,7 @@ const CLUBS = [
     founded: '2026',
     competition: 'Ratak Cup',
     image: '/images/futsal-2026-ajeltake-arsenal.webp',
-    logo: null,
+    logo: '/images/clubs/ajeltake-arsenal-logo.webp',
     jersey: null,
     bio: 'Ajeltake Arsenal gives the Ajeltake area a club identity within MISF domestic futsal competition.',
     honours: ['2026 Ratak Cup participant'],
@@ -50,9 +51,33 @@ const CLUBS = [
     founded: '2026',
     competition: 'Ratak Cup',
     image: '/images/futsal-2026-real-majuro.webp',
-    logo: null,
+    logo: '/images/clubs/real-majuro-logo.webp',
     jersey: null,
     bio: 'Real Majuro is part of the new wave of domestic clubs helping establish regular football competition in the capital.',
+    honours: ['2026 Ratak Cup participant'],
+  },
+  {
+    name: 'Vasco da Laura',
+    location: 'Laura, Majuro',
+    status: 'Current futsal club',
+    founded: '2026',
+    competition: 'Ratak Cup',
+    image: '/images/futsal-2026.webp',
+    logo: '/images/clubs/vasco-da-laura-logo.webp',
+    jersey: null,
+    bio: 'Club de Regatas Vasco da Laura brings the Laura community into the Ratak Cup, reaching the 2026 final and providing the Player of the Tournament in Jack Muller.',
+    honours: ['2026 Ratak Cup runners-up'],
+  },
+  {
+    name: 'Rita Plate',
+    location: 'Rita, Majuro',
+    status: 'Current futsal club',
+    founded: '2026',
+    competition: 'Ratak Cup',
+    image: '/images/futsal-2026.webp',
+    logo: null,
+    jersey: null,
+    bio: 'Rita Plate represents the Rita community and competed in the record six-team 2026 Ratak Cup.',
     honours: ['2026 Ratak Cup participant'],
   },
   {
@@ -117,11 +142,11 @@ const CLUBS = [
   },
 ]
 
-function AssetBox({ label, src }: { label: string; src: string | null }) {
+function AssetBox({ label, src, club }: { label: string; src: string | null; club: string }) {
   return (
     <div className="border border-gray-200 bg-white p-4 min-h-[120px] flex items-center justify-center">
       {src ? (
-        <img src={src} alt="" className="max-h-24 max-w-full object-contain" />
+        <img src={src} alt={`${club} ${label.toLowerCase()}`} loading="lazy" className="max-h-24 max-w-full object-contain" />
       ) : (
         <div className="text-center">
           <p className="font-display font-black text-xs uppercase tracking-[0.2em] text-misf-gold mb-2">{label}</p>
@@ -155,7 +180,7 @@ export default function ClubsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {CLUBS.map((club) => (
-              <article key={club.name} className="overflow-hidden border border-gray-200 bg-white">
+              <article key={club.name} id={club.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="overflow-hidden border border-gray-200 bg-white scroll-mt-24">
                 <div className="relative aspect-[16/8] bg-misf-blue-dark overflow-hidden">
                   <img src={club.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-misf-blue-dark/35" />
@@ -166,8 +191,8 @@ export default function ClubsPage() {
                 </div>
                 <div className="p-6 sm:p-7">
                   <div className="grid grid-cols-2 gap-3 mb-6">
-                    <AssetBox label="Logo" src={club.logo} />
-                    <AssetBox label="Jersey" src={club.jersey} />
+                    <AssetBox label="Logo" src={club.logo} club={club.name} />
+                    <AssetBox label="Jersey" src={club.jersey} club={club.name} />
                   </div>
 
                   <p className="text-sm text-misf-gray-text leading-relaxed mb-6">{club.bio}</p>

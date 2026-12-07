@@ -30,8 +30,29 @@ export default function Futsal2026Page() {
         </div>
 
         {/* Teams */}
-        <div className="space-y-5">
-          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Competing Teams</h2>
+        <div className="space-y-6">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Competing Clubs</h2>
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
+            {[
+              { name: 'Boca Lagoon', logo: '/images/clubs/boca-lagoon-logo.webp' },
+              { name: 'Vasco da Laura', logo: '/images/clubs/vasco-da-laura-logo.webp' },
+              { name: 'Rairok Flamengo', logo: '/images/clubs/rairok-flamengo-logo.webp' },
+              { name: 'Ajeltake Arsenal', logo: '/images/clubs/ajeltake-arsenal-logo.webp' },
+              { name: 'Real Majuro', logo: '/images/clubs/real-majuro-logo.webp' },
+              { name: 'Rita Plate', logo: null },
+            ].map(({ name, logo }) => (
+              <Link key={name} href={`/clubs#${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="group flex flex-col items-center gap-2 text-center">
+                <div className="h-20 w-full flex items-center justify-center">
+                  {logo ? (
+                    <img src={logo} alt={`${name} logo`} loading="lazy" className="max-h-20 max-w-full object-contain group-hover:scale-105 transition-transform" />
+                  ) : (
+                    <span className="h-16 w-16 rounded-full bg-misf-gray-light flex items-center justify-center font-display font-black text-misf-blue-dark">RP</span>
+                  )}
+                </div>
+                <span className="font-display font-bold text-xs uppercase text-misf-blue-dark group-hover:text-misf-blue">{name}</span>
+              </Link>
+            ))}
+          </div>
           <div className="grid grid-cols-2 gap-4">
             {[
               { name: 'Real Majuro', image: '/images/futsal-2026-real-majuro.webp' },
@@ -41,13 +62,12 @@ export default function Futsal2026Page() {
             ].map(({ name, image }) => (
               <div key={name} className="space-y-2">
                 <div className="relative overflow-hidden rounded-lg aspect-[4/3]">
-                  <img src={image} alt={name} className="w-full h-full object-cover object-top" />
+                  <img src={image} alt={`${name} team photo, 2026 Ratak Cup`} loading="lazy" className="w-full h-full object-cover object-top" />
                 </div>
                 <p className="font-display font-black text-sm uppercase text-misf-blue-dark text-center">{name}</p>
               </div>
             ))}
           </div>
-          <p className="text-sm text-gray-400 italic">Rita Plate and Vasco da Laura also competed.</p>
         </div>
 
         {/* Squads */}
