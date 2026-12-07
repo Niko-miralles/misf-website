@@ -2,7 +2,30 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeader from '@/components/ui/PageHeader'
 
-export const metadata: Metadata = { title: '2025 Outrigger Challenge Cup — Arkansas' }
+export const metadata: Metadata = {
+  title: '2025 Outrigger Challenge Cup — Arkansas',
+  description: 'Results, match reports, awards, full match videos and press kit from the 2025 Outrigger Challenge Cup in Springdale, Arkansas, where the Marshall Islands played their first-ever international.',
+  alternates: { canonical: '/competitions/outrigger-cup/2025' },
+}
+
+const MATCH_VIDEOS = [
+  { label: 'US Virgin Islands vs Turks & Caicos', href: 'https://youtu.be/4cj7Q0FUovQ' },
+  { label: 'US Virgin Islands vs Turks & Caicos – penalty shoot-out', href: 'https://youtu.be/jAaIv5Yiwt4' },
+  { label: 'Turks & Caicos vs Ozark United U19', href: 'https://youtu.be/M_pxTUV6pBk' },
+  { label: 'Marshall Islands vs US Virgin Islands', href: 'https://youtu.be/TiTj4XWw7po' },
+  { label: 'Marshall Islands vs Turks & Caicos', href: 'https://youtu.be/AQPAAfajagE' },
+  { label: 'US Virgin Islands vs Ozark United U19 (final)', href: 'https://youtu.be/dPQ7y3Qcq3U' },
+]
+
+const PRESS_KIT = [
+  { label: 'Nilsen Black', href: 'https://drive.google.com/drive/folders/1kMOO5xU0za6CSBG0KCbMgMvZCMQLY8WV?usp=sharing' },
+  { label: 'Ryan Coody', href: 'https://drive.google.com/drive/folders/1kxozlfbcR-8Q3d3p5W_cW0ygW2-sblYA?usp=drive_link' },
+  { label: 'Brendan Harvey / Anna Barbara Films', href: 'https://drive.google.com/drive/folders/1l2cmPNXY8CPd-n6Li-SP_-2P465cXKUU?usp=drive_link' },
+  { label: 'Thomas Raymond', href: 'https://drive.google.com/drive/folders/1Xt4x9pNKVvBdb-D-pFoYyR3jpVCsDkUo?usp=drive_link' },
+  { label: 'Sarah Hood', href: 'https://drive.google.com/drive/folders/1TVoIisLHdkRWitJrjeOM6o8OId-V0brv?usp=drive_link' },
+]
+
+const linkClass = 'text-misf-blue underline underline-offset-2 hover:text-misf-blue-dark'
 
 export default function Outrigger2025Page() {
   return (
@@ -21,6 +44,10 @@ export default function Outrigger2025Page() {
           <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Historic Debut</h2>
           <p>
             The Marshall Islands made their historic debut in international soccer at the four-team Outrigger Challenge Cup held in Springdale, Arkansas from August 13–16, 2025. This tournament marked the moment "the last country in the world without a football team" finally arrived on the international stage.
+          </p>
+          <p>
+            The 2025 edition was the second Outrigger Challenge Cup and the first held outside the Marshall Islands. All five matches were played at Jarrell Williams Bulldog Stadium, with in-person ticket sales going to the Springdale High School soccer programme. Read the full story of the{' '}
+            <Link href="/national-teams/first-ever-match" className={linkClass}>Marshall Islands’ first-ever match</Link>.
           </p>
         </div>
 
@@ -114,6 +141,50 @@ export default function Outrigger2025Page() {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Videos */}
+        <div className="space-y-3">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Watch the Matches</h2>
+          <p className="text-misf-gray-text text-sm">Every game was live-streamed by our partner Spiideo. Full matches are on YouTube:</p>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-gray-700">
+            {MATCH_VIDEOS.map((video) => (
+              <li key={video.href}><a href={video.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{video.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Squads */}
+        <div className="space-y-3">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Squads</h2>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-gray-700">
+            <li><Link href="/news/marshall-islands-soccer-announce-squad-for-the-2025-outrigger-challenge-cup" className={linkClass}>Marshall Islands squad</Link> and <Link href="/news/outrigger-cup-coaching-team-announced" className={linkClass}>coaching team</Link></li>
+            <li><Link href="/news/us-virgin-islands-announce-squad-for-outrigger-challenge-cup" className={linkClass}>US Virgin Islands squad</Link></li>
+            <li><Link href="/news/turks-caicos-islands-announce-squad-for-the-2025-outrigger-challenge-cup" className={linkClass}>Turks & Caicos Islands squad</Link></li>
+            <li><Link href="/news/ozark-united-u19-announce-squad-for-outrigger-challenge-cup" className={linkClass}>Ozark United U19 squad</Link></li>
+          </ul>
+        </div>
+
+        {/* Press kit */}
+        <div id="press-kit" className="space-y-3 scroll-mt-24">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Press Kit</h2>
+          <p className="text-misf-gray-text text-sm leading-relaxed">
+            Media may use and distribute images from these folders provided credit is given to the respective owners. For media requests email{' '}
+            <a href="mailto:marshallislandssf@gmail.com" className={linkClass}>marshallislandssf@gmail.com</a>.
+          </p>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-gray-700">
+            {PRESS_KIT.map((item) => (
+              <li key={item.href}><a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Partners */}
+        <div className="space-y-3">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Partners</h2>
+          <p className="text-misf-gray-text text-sm leading-relaxed">
+            Lotto Research (jersey sleeve patch), <Link href="/news/park-announced-as-official-ball-partners-of-the-2025-outrigger-challenge-cup" className={linkClass}>PARK SSC</Link> (official ball supplier), Spiideo (live streaming), BE Hydrogen (goal sponsor), PlayerLayer (playing apparel), Little Sharsted FC (Man of the Match award) and Parkio (team captain sponsor). Photography by Sarah Hood and Nilsen Black.
+          </p>
         </div>
 
         {/* Legacy */}

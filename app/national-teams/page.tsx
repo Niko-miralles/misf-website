@@ -226,10 +226,10 @@ export default function NationalTeamsPage() {
             Every player who represents the Marshall Islands national team is awarded a legacy number, recording their place in national team history.
           </p>
           <Link
-            href="/teams/mens-soccer"
+            href="/national-teams/legacy-numbers"
             className="inline-block bg-misf-blue-dark text-white font-display font-black text-sm uppercase tracking-widest px-8 py-3 hover:bg-misf-blue transition-colors"
           >
-            View Teams →
+            See All Legacy Numbers →
           </Link>
         </section>
       </div>

@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeader from '@/components/ui/PageHeader'
+import DataTable from '@/components/ui/DataTable'
 
-export const metadata: Metadata = { title: '2024 Outrigger Challenge Cup — Majuro' }
+export const metadata: Metadata = {
+  title: '2024 Outrigger Challenge Cup — Majuro',
+  description: 'The first Outrigger Challenge Cup: Marshall Islands, Kiribati and Federated States of Micronesia futsal in Majuro, July 2024. The Marshall Islands\' first-ever internationals, with full squads and results.',
+  alternates: { canonical: '/competitions/outrigger-cup/2024' },
+}
 
 const POOL_A = [
   { team: 'Kiribati A', w: 2, d: 0, l: 0, f: 23, a: 2, pts: 6 },
@@ -142,6 +147,75 @@ export default function Outrigger2024Page() {
             <p className="font-display font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">Pool B</p>
             <Table rows={POOL_B} />
           </div>
+        </div>
+
+        {/* Squads */}
+        <div className="space-y-6">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark mb-4">Squads</h2>
+          <DataTable
+            caption="Marshall Islands"
+            headers={['No.', 'Name']}
+            rows={[
+              ['16 (GK)', 'Jonathan Koehler'],
+              ['2', 'Pat Phelon'],
+              ['3', 'Charles Facer'],
+              ['13', 'Sam Tepou'],
+              ['6', 'David Waiti'],
+              ['7', 'Reggie Waiti'],
+              ['8', 'Cullen Turanga'],
+              ['9', 'Kairos Zinihite'],
+              ['–', 'Tuetena Timon'],
+              ['14', 'Oscar Belamana'],
+              ['10', 'Folliet Schutz'],
+              ['–', 'Junior Villi'],
+              ['–', 'Gabino Gallegos'],
+              ['12', 'Baaro Tekawara'],
+              ['5', 'Ming-Che Tsai'],
+              ['13 / 2', 'Matt Webb'],
+            ]}
+          />
+          <DataTable
+            caption="Kiribati — coached by Eriati Reebo, Iosefa Pine and Teekia Rui"
+            headers={['Name']}
+            rows={[
+              ['Bangao Bakabane'],
+              ['Bitamatang Keakea'],
+              ['Bauro Martin Jr'],
+              ['Toom Kiteon'],
+              ['Tetaua Beeni'],
+              ['Taratiera Rekenibai'],
+              ['Riuteri Eeri'],
+              ['Matakite Taea'],
+              ['Longona Selevale'],
+              ['Barao Taramon'],
+              ['Kaibu Tetabo'],
+              ['Teekia Rui'],
+            ]}
+          />
+          <DataTable
+            caption="Federated States of Micronesia — coached by Vasantha Wanigasundara and Matty Conrad"
+            headers={['Name']}
+            rows={[
+              ['Sean Southwick'],
+              ['Maphrick Ruweday'],
+              ['Kaiden Mersai'],
+              ['Myles Mailing'],
+              ['Kenneth Aldana'],
+              ['Francisco Laurdin'],
+              ['Pendura Barnabas Kariti'],
+              ['Camriche Joseph Pelep'],
+              ['Zackery Henly'],
+              ['Yopi Laurdine'],
+              ['Franky Donre'],
+              ['Jerold Sultan Pluhs'],
+              ['Enderson Paul'],
+              ['Lexter James'],
+              ['Lester James'],
+            ]}
+          />
+          <p className="text-sm text-misf-gray-text">
+            Every Marshall Islands player received a <Link href="/national-teams/legacy-numbers" className="text-misf-blue underline underline-offset-2">national team legacy number</Link>. Watch the <a href="https://t.co/NfyESHFyzM" target="_blank" rel="noopener noreferrer" className="text-misf-blue underline underline-offset-2">highlights on YouTube</a>, or hear Charles Facer and Reggie Waiti in their <a href="https://www.abc.net.au/pacific/programs/pacificbeat/marshall-islands-fields-its-first-ever-national-soccer-team/104145444" target="_blank" rel="noopener noreferrer" className="text-misf-blue underline underline-offset-2">interview with ABC Australia</a>.
+          </p>
         </div>
 
         {/* Awards */}

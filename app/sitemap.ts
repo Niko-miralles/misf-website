@@ -16,6 +16,16 @@ const STATIC_PAGES = [
   { url: `${BASE}/competitions/misl`, priority: 0.7 },
   { url: `${BASE}/competitions/futsal`, priority: 0.7 },
   { url: `${BASE}/competitions/inter-island`, priority: 0.6 },
+  { url: `${BASE}/competitions/inter-island/kwajalein-2025`, priority: 0.5 },
+  { url: `${BASE}/competitions/outrigger-cup/2024`, priority: 0.6 },
+  { url: `${BASE}/competitions/outrigger-cup/2025`, priority: 0.7 },
+  { url: `${BASE}/competitions/outrigger-cup/2027`, priority: 0.6 },
+  { url: `${BASE}/competitions/futsal/2023`, priority: 0.5 },
+  { url: `${BASE}/competitions/futsal/2024`, priority: 0.6 },
+  { url: `${BASE}/competitions/futsal/2026`, priority: 0.6 },
+  { url: `${BASE}/national-teams`, priority: 0.8 },
+  { url: `${BASE}/national-teams/first-ever-match`, priority: 0.8 },
+  { url: `${BASE}/national-teams/legacy-numbers`, priority: 0.7 },
   { url: `${BASE}/about`, priority: 0.8 },
   { url: `${BASE}/about/mission`, priority: 0.7 },
   { url: `${BASE}/about/soccer-development`, priority: 0.7 },
@@ -40,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
+  const seen = new Set<string>()
   return [
     ...STATIC_PAGES.map((p) => ({ ...p, lastModified: new Date(), changeFrequency: 'weekly' as const })),
     ...articleUrls,
@@ -51,5 +62,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'weekly' as const,
         priority: 0.7,
       })),
-  ]
+  ].filter((entry) => (seen.has(entry.url) ? false : (seen.add(entry.url), true)))
 }

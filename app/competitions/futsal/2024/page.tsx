@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeader from '@/components/ui/PageHeader'
+import DataTable from '@/components/ui/DataTable'
 
-export const metadata: Metadata = { title: '2024 Ratak Cup — Men\'s Futsal' }
+export const metadata: Metadata = {
+  title: '2024 Ratak Cup — Men\'s Futsal',
+  description: 'Results, squads, goalscorers and awards from the inaugural 2024 Ratak Cup futsal tournament in Majuro, won by Rairok FC.',
+  alternates: { canonical: '/competitions/futsal/2024' },
+}
 
 export default function Futsal2024Page() {
   return (
@@ -45,6 +50,26 @@ export default function Futsal2024Page() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Squads */}
+        <div className="space-y-4">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark mb-4">Squads</h2>
+          <DataTable
+            headers={['Rairok FC', 'Majuro All Stars', 'Majuro FC', 'Delap FC']}
+            rows={[
+              ['Oscar Belamana', 'Cullen Turanga', 'Kairos Zinihite', 'Soji'],
+              ['Gabino Gallegos', 'Tuetena Tiitera', 'Tony Theomae', 'Non'],
+              ['Inni', 'David Waiti', 'Sajid', 'Reggie Waiti'],
+              ['Ming-Che Tsai', 'JoJo', 'Junior Villi', 'Charles Facer'],
+              ['Immanuel', 'Divine Waiti', 'Watanabe', 'John Kelamana'],
+              ['Rudy', 'Justin Walley', 'Viktor', 'Nevan'],
+              ['', '‘Tuvalu’ Faiana Kalane', '', 'Sam Tepou'],
+            ]}
+          />
+          <p className="text-sm text-misf-gray-text">
+            26 players from ten countries took part: the Marshall Islands, Solomon Islands, Fiji, Tuvalu, Kiribati, Taiwan, Japan, Canada/Pakistan, England and Zimbabwe. Presented by Unrepresented Sports, with the Golden Boot sponsored by The Gaffer Magazine and Player of the Tournament by Trasferta Magazine. Read the <Link href="/news/ratak-cup-is-a-success" className="text-misf-blue underline underline-offset-2">tournament report</Link>.
+          </p>
         </div>
 
         {/* Results */}

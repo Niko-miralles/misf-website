@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeader from '@/components/ui/PageHeader'
+import DataTable from '@/components/ui/DataTable'
 
-export const metadata: Metadata = { title: 'Outrigger Challenge Cup' }
+export const metadata: Metadata = {
+  title: 'Outrigger Challenge Cup',
+  description: 'The Outrigger Challenge Cup is the international tournament founded by the Marshall Islands Soccer Federation. Every edition, winner, Golden Boot and Player of the Tournament since 2024.',
+  alternates: { canonical: '/competitions/outrigger-cup' },
+}
 
 const EDITIONS = [
   {
@@ -82,6 +87,45 @@ export default function OutriggerCupPage() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Honours */}
+        <div className="max-w-3xl mx-auto mt-16 space-y-6">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Honours</h2>
+          <DataTable
+            caption="Winners"
+            headers={['Year', 'Location', 'Format', 'Winners', 'Runners-up']}
+            rows={[
+              ['2024', 'Majuro, RMI', 'Futsal', 'Kiribati', 'Marshall Islands'],
+              ['2025', 'Springdale, AR, USA', 'Soccer', 'US Virgin Islands', 'Turks & Caicos Islands'],
+            ]}
+          />
+          <DataTable
+            caption="Golden Boot"
+            headers={['Year', 'Player', 'Nation']}
+            rows={[
+              ['2024', 'Bangao Bakabane (18 goals)', 'Kiribati'],
+              ['2025', 'Rakeem Joseph (4 goals)', 'US Virgin Islands'],
+            ]}
+          />
+          <DataTable
+            caption="Player of the Tournament"
+            headers={['Year', 'Player', 'Nation']}
+            rows={[['2024', 'Matakite Taea', 'Kiribati']]}
+          />
+          <DataTable
+            caption="Young Player of the Tournament"
+            headers={['Year', 'Player', 'Nation']}
+            rows={[['2024', 'Yopi Laurdine (16)', 'Federated States of Micronesia']]}
+          />
+        </div>
+
+        {/* Future */}
+        <div className="max-w-3xl mx-auto mt-16 space-y-4 text-misf-gray-text leading-relaxed">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Future Editions</h2>
+          <p>
+            We are planning the <Link href="/competitions/outrigger-cup/2027" className="text-misf-blue underline underline-offset-2">2027 Outrigger Challenge Cup</Link> in Majuro: soccer and futsal, men’s and women’s, and the first international matches ever played in the Marshall Islands at 11-a-side. In future we aim for the tournament to include every format of soccer (11-a-side, futsal and beach) across men’s, women’s and youth.
+          </p>
         </div>
       </div>
     </div>

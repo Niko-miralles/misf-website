@@ -1,6 +1,7 @@
 import { mergeFormaNews, mergeFormaProducts } from './forma-collections'
 import { createClient } from 'next-sanity'
 import { articles, type Article } from '@/data/news'
+import { legacyArticles } from '@/data/legacy-news'
 import { shopProducts, type ShopProduct } from '@/data/products'
 
 export const sanityClient = createClient({
@@ -151,7 +152,14 @@ export async function getSanityStaff() {
 // Forma collections adapter v1
 export async function getSanityArticles() {
   const existing = await formaBaseArticles().catch(() => [])
-  return mergeFormaNews(existing.length ? existing : articles)
+  const base = existing.length ? existing : articles
+  // Posts restored from the old WordPress site. A Sanity article with the same
+  // slug always wins, so any of these can later be moved into the CMS safely.
+  const baseSlugs = new Set(base.map((article) => article.slug))
+  const legacy = legacyArticles
+    .filter((article) => !baseSlugs.has(article.slug))
+    .map(({ legacyPath: _legacyPath, ...article }) => article)
+  return mergeFormaNews([...base, ...legacy])
 }
 export async function getSanityArticle(slug: string) {
   return (await getSanityArticles()).find(article => article.slug === slug) || null

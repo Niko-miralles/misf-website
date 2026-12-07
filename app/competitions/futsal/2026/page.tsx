@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeader from '@/components/ui/PageHeader'
+import DataTable from '@/components/ui/DataTable'
 
-export const metadata: Metadata = { title: '2026 Ratak Cup — Men\'s Futsal' }
+export const metadata: Metadata = {
+  title: '2026 Ratak Cup — Men\'s Futsal',
+  description: 'Full results, squads and awards from the 2026 Centennial 38 Ratak Cup, the Marshall Islands men\'s futsal championship won by Boca Lagoon.',
+  alternates: { canonical: '/competitions/futsal/2026' },
+}
 
 export default function Futsal2026Page() {
   return (
@@ -45,9 +50,49 @@ export default function Futsal2026Page() {
           <p className="text-sm text-gray-400 italic">Rita Plate and Vasco da Laura also competed.</p>
         </div>
 
+        {/* Squads */}
+        <div className="space-y-4">
+          <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark mb-4">Squads</h2>
+          <DataTable
+            headers={['Real Majuro', 'Boca Lagoon', 'Rairok Flamengo', 'Ajeltake Arsenal', 'Rita Plate', 'Vasco da Laura']}
+            rows={[
+              ['Santiago', 'Immanuel Rimas', 'Damien Filamoni', 'Kokoria', 'Arawaia', 'Roy Banglik'],
+              ['Wylan Note', 'Bauro Anterea', 'David Waiti', 'Kimaere', 'Tekeea', 'Cullen Turanga'],
+              ['Charles Facer', 'Kairos Zinihite', 'Oscar Belamana', 'Togauea', 'Burangke', 'Divesh Chandra'],
+              ['Qasim', 'Sam Tepau', 'Aidan Esperita', 'Borere', 'Tearawa', 'Zieje'],
+              ['Jamie Housanau', 'Logan Theomae', 'Kaboua Anterea', 'Moti', 'Satoba', 'Chi Ma'],
+              ['Tuetena Tiitera', 'Tony Theomae', 'Meli', 'Taborio', 'Metiaka', 'Roneel Sharma'],
+              ['Divine Waiti', 'Dr Symonh', 'Tammy', 'Teatata', 'Kautu', 'Faiana Kalane'],
+              ['Mason Heine', '', 'Gabino Gallegos', '', 'Bitamateng Keakea', 'Jack Muller'],
+            ]}
+          />
+        </div>
+
         {/* Results */}
         <div className="space-y-8">
           <h2 className="font-display font-black text-2xl uppercase text-misf-blue-dark">Results</h2>
+
+          <DataTable
+            caption="Group stage — top four progressed to the semi-finals"
+            headers={['Date', 'Result']}
+            rows={[
+              ['Sat 28 March', 'Rairok Flamengo 3–3 Rita Plate'],
+              ['Sat 28 March', 'Boca Lagoon 5–1 Vasco da Laura'],
+              ['Sat 28 March', 'Real Majuro 2–1 Ajeltake Arsenal'],
+              ['Sat 28 March', 'Rairok Flamengo 4–3 Vasco da Laura'],
+              ['Sat 28 March', 'Rita Plate 2–6 Ajeltake Arsenal'],
+              ['Sat 28 March', 'Boca Lagoon 3–2 Real Majuro'],
+              ['Sat 28 March', 'Rairok Flamengo 3–4 Ajeltake Arsenal'],
+              ['Sat 28 March', 'Vasco da Laura 8–1 Real Majuro'],
+              ['Sat 28 March', 'Rita Plate 3–5 Boca Lagoon'],
+              ['Tue 31 March', 'Rairok Flamengo 3–1 Real Majuro'],
+              ['Tue 31 March', 'Ajeltake Arsenal 1–3 Boca Lagoon'],
+              ['Tue 31 March', 'Vasco da Laura 3–2 Rita Plate'],
+              ['Tue 31 March', 'Rairok Flamengo 0–6 Boca Lagoon'],
+              ['Tue 31 March', 'Real Majuro 1–3 Rita Plate'],
+              ['Tue 31 March', 'Ajeltake Arsenal 2–3 Vasco da Laura'],
+            ]}
+          />
 
           <div>
             <h3 className="font-display font-bold text-xs uppercase tracking-widest text-gray-400 mb-4">April 7 — Semi-Finals</h3>
@@ -96,6 +141,10 @@ export default function Futsal2026Page() {
             ))}
           </div>
         </div>
+
+        <p className="text-misf-gray-text text-sm">
+          Read the full tournament review: <Link href="/news/boca-crowned-futsal-kings" className="text-misf-blue underline underline-offset-2">Boca crowned futsal kings</Link>. Golden Boot sponsored by Side Pitch Podcast.
+        </p>
 
         <Link href="/competitions/futsal" className="inline-block text-misf-blue font-display font-bold text-sm uppercase tracking-widest hover:text-misf-blue-dark transition-colors">
           ← All Editions

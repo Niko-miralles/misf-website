@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { articles } from '@/data/news'
+import { legacyArticles } from '@/data/legacy-news'
+import ArticleBody from '@/components/ui/ArticleBody'
 import { getSanityArticle, getSanityArticles } from '@/lib/sanity'
 
 interface Props {
@@ -9,40 +11,27 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }))
+  return [...articles, ...legacyArticles].map((a) => ({ slug: a.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const article = (await getSanityArticle(slug))
   if (!article) return {}
-  return { title: article.title, description: article.excerpt }
-}
-
-function renderBody(body: string) {
-  return body.split('\n\n').map((para, i) => {
-    if (para.startsWith('**') && para.endsWith('**')) {
-      return (
-        <p key={i} className="font-display font-bold text-lg uppercase text-misf-blue-dark mb-3">
-          {para.replace(/\*\*/g, '')}
-        </p>
-      )
-    }
-    const parts = para.split(/(\*\*[^*]+\*\*)/)
-    return (
-      <p key={i} className="mb-5 text-gray-700 leading-relaxed text-base sm:text-lg">
-        {parts.map((part, j) =>
-          part.startsWith('**') ? (
-            <strong key={j} className="font-bold text-misf-blue-dark">
-              {part.replace(/\*\*/g, '')}
-            </strong>
-          ) : (
-            part
-          )
-        )}
-      </p>
-    )
-  })
+  const url = `/news/${article.slug}`
+  return {
+    title: article.title,
+    description: article.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      url,
+      title: article.title,
+      description: article.excerpt,
+      publishedTime: article.date,
+      ...(article.image ? { images: [{ url: article.image }] } : {}),
+    },
+  }
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -54,8 +43,24 @@ export default async function ArticlePage({ params }: Props) {
 
   const related = liveArticles.filter((a) => a.slug !== slug).slice(0, 3)
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.date,
+    mainEntityOfPage: `https://rmi.soccer/news/${article.slug}`,
+    ...(article.image ? { image: [new URL(article.image, 'https://rmi.soccer').toString()] } : {}),
+    publisher: {
+      '@type': 'SportsOrganization',
+      name: 'Marshall Islands Soccer Federation',
+      url: 'https://rmi.soccer',
+    },
+  }
+
   return (
     <div className="bg-white min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
       <div className="relative w-full bg-misf-blue-dark" style={{ height: 'clamp(240px, 40vw, 520px)' }}>
@@ -94,7 +99,7 @@ export default async function ArticlePage({ params }: Props) {
         </p>
 
         {article.body && (
-          <div>{renderBody(article.body)}</div>
+          <ArticleBody body={article.body} />
         )}
 
         <div className="mt-10 pt-6 border-t border-gray-100">
