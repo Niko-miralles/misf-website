@@ -1,10 +1,17 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import PageHeader from '@/components/ui/PageHeader'
 import PlayerCard from '@/components/ui/PlayerCard'
 import DonateStrip from '@/components/home/DonateStrip'
 import { fetchPlayers } from '@/lib/players'
 
-export const metadata: Metadata = { title: "Women's Futsal" }
+export const metadata: Metadata = {
+  title: "Women's Futsal National Team",
+  description: "The Marshall Islands women's futsal team became the nation's first-ever representative soccer team in 2024. Head Coach Katie Smith's squad trains in Northwest Arkansas as it works towards a first international fixture.",
+  alternates: { canonical: '/teams/womens-futsal' },
+}
+
+const linkClass = 'text-misf-blue underline underline-offset-2 hover:text-misf-blue-dark'
 
 export default async function WomensFutsalPage() {
   const players = await fetchPlayers("Women's Futsal")
@@ -21,10 +28,20 @@ export default async function WomensFutsalPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="space-y-5 text-misf-gray-text leading-relaxed">
           <p>
-            The women's futsal programme represents MISF's commitment to growing the game for all Marshallese people. The team is developing through a combination of on-island training sessions and diaspora outreach, working to field a competitive side in OFC Women's Futsal competition.
+            The women’s futsal team was the Marshall Islands’ first-ever representative soccer team of any kind, coming together for the federation’s{' '}
+            <Link href="/news/first-ever-national-team-training-camp-a-success" className={linkClass}>first national team training camp</Link> in Springdale, Arkansas in 2024.
           </p>
           <p>
-            MISF actively promotes women's football participation through Project 1,000 Players, with dedicated youth sessions for girls running weekly on Majuro. The women's futsal team is the senior pathway for these players.
+            The squad is led by Head Coach Katie Smith. Its players live across the United States, so the team meets for regular training camps in Northwest Arkansas, home to the largest Marshallese community outside the islands. Read about{' '}
+            <Link href="/news/coach-katie-smiths-first-womens-national-team-training-camp" className={linkClass}>Coach Smith’s first camp in 2025</Link> and the{' '}
+            <Link href="/news/national-teams-training-camps-2026" className={linkClass}>2026 camps</Link>.
+          </p>
+          <p>
+            As the Marshall Islands is not yet a member of a regional confederation, the team does not take part in confederation competitions. The federation is working to arrange the team’s first international futsal friendly, and is also working towards the women’s team’s first 11-a-side match as the squad continues to grow.
+          </p>
+          <p>
+            Are you Marshallese, or of Marshallese heritage, and interested in representing your country?{' '}
+            <Link href="/get-involved/player" className={linkClass}>Register your interest</Link>.
           </p>
         </div>
       </div>

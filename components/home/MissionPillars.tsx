@@ -10,7 +10,7 @@ const PILLARS = [
   {
     icon: '🏆',
     title: 'Compete Internationally',
-    description: 'Working towards OFC membership and the FIFA recognition pathway, with our first international fixture already in the history books.',
+    description: 'Working towards confederation membership and the FIFA recognition pathway, with our first international fixture already in the history books.',
     href: '/competitions/outrigger-cup',
   },
   {
